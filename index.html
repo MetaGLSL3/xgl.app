@@ -4,14 +4,15 @@ body{margin:0;background:#000}
 canvas{position:fixed;width:100%;height:100%}
 [hidden]{display:none!important}
 #w{position:fixed;width:50%;height:50%;display:flex;flex-direction:column;background:#0008}
-textarea,pre,#n,button{margin:0;border:0;color:#fff;font:14px monospace}
+textarea,pre,#n,#o,button,select{margin:0;border:0;color:#fff;font:14px monospace}
 textarea{flex:1;background:none;outline:0;resize:none}
 button{background:none;cursor:pointer}
+select{background:#000}
 pre{position:fixed;bottom:0;color:#f66;white-space:pre-wrap}
 #d{top:0;right:0;bottom:auto;max-width:48%;padding:8px;background:#000b;color:#fff;font-size:13px}
 </style>
 <canvas id=c></canvas>
-<div id=w><textarea id=t spellcheck=false></textarea><div><span id=n></span> <button id=y>||</button><button id=z>|&lt;</button><button id=v>rec</button><button id=l>lien</button><button id=b>[ ]</button><button id=i>?</button></div></div>
+<div id=w><textarea id=t spellcheck=false></textarea><div><span id=n></span> <span id=o></span> <button id=y>||</button><button id=z>|&lt;</button><button id=v>rec</button><button id=l>lien</button><button id=b>[ ]</button><button id=i>?</button><button id=j>png</button><button id=r>×1</button><select id=ex hidden></select><input id=J type=range min=0 max=60 step=.01 value=0 hidden></div></div>
 <pre id=e></pre>
 <pre id=d hidden>Variables
  r   vec2       résolution
@@ -20,6 +21,8 @@ pre{position:fixed;bottom:0;color:#f66;white-space:pre-wrap}
  f   float      numéro d'image
  b   sampler2D  image précédente : texture(b,FC.xy/r)
  s   float      son (non géré, vaut 0)
+ mb  float      bouton souris (0 ou 1)
+ u0  sampler2D  image glissée sur la page
  o   vec4       couleur de sortie
  FC  gl_FragCoord
 Fonctions
@@ -28,33 +31,52 @@ Fonctions
  PI  PI2
 void main(){} est facultatif.
 Ctrl+Entrée : cacher l'éditeur
+Tab : indenter · Ctrl+molette : taille du texte
+Clic sur le compteur : images/s
+Espace : pause · R : retour à 0 · F : plein écran
+lien : lecture seule · Maj+lien : avec éditeur
+Image glissée sur la page : texture u0
 ? : fermer cette aide</pre>
 <script>
-g=c.getContext('webgl2');p=null;M=[0,0];Z=P=O=R=F=0;
-H='#version 300 es\nprecision highp float;uniform vec2 r,m;uniform float t,f,s;uniform sampler2D b;out vec4 o;\n#define FC gl_FragCoord\nconst float PI=3.141592653589793,PI2=PI*2.;\n';
+if(!(g=c.getContext('webgl2')))throw e.textContent='WebGL2 indisponible dans ce navigateur';
+p=null;M=[0,0];Z=P=O=R=F=W=X=B=G=0;Y=1;
+H='#version 300 es\nprecision highp float;uniform vec2 r,m;uniform float t,f,s,mb;uniform sampler2D b,u0;out vec4 o;\n#define FC gl_FragCoord\nconst float PI=3.141592653589793,PI2=PI*2.;\n';
 V='#version 300 es\nvoid main(){gl_Position=vec4(gl_VertexID%2*4-1,gl_VertexID/2*4-1,0,1);}';
 g.bindTexture(3553,g.createTexture());g.texParameteri(3553,10241,9729);
+g.activeTexture(33985);g.bindTexture(3553,g.createTexture());g.texParameteri(3553,10241,9729);g.activeTexture(33984);
+E=(h,n)=>{a=document.createElement('a');a.href=U=URL.createObjectURL(h);a.download=n;a.click();setTimeout(_=>URL.revokeObjectURL(U),1e4)};
 S=(i,k)=>new Response(new Blob([i]).stream().pipeThrough(new k('deflate-raw')));
 u=(n,...v)=>g['uniform'+v.length+'f'](g.getUniformLocation(p,n),...v);
-f=_=>{n.textContent=t.value.length;h=encodeURIComponent(t.value);q=g.createProgram();
- S(t.value,CompressionStream).arrayBuffer().then(a=>{m='~'+btoa(String.fromCharCode(...new Uint8Array(a))).replace(/[+/=]/g,m=>({'+':'-','/':'_'})[m]||'');history.replaceState(0,0,'#'+(m.length<h.length?m:h))});
+f=_=>{n.style.color='#f66';h=encodeURIComponent(t.value);q=g.createProgram();
+ (K=>S(t.value,CompressionStream).arrayBuffer().then(a=>{if(K!=W)return;m='~'+btoa(String.fromCharCode(...new Uint8Array(a))).replace(/[+/=]/g,m=>({'+':'-','/':'_'})[m]||'');history.replaceState(0,0,'#'+(m.length<h.length?m:h))}))(++W);
  for([k,s]of[[35633,V],[35632,H+(/void\s+main/.test(t.value)?t.value:'void main(){'+t.value+'\n}')]]){x=g.createShader(k);g.shaderSource(x,s);g.compileShader(x);g.attachShader(q,x);
   if(!g.getShaderParameter(x,35713))return g.deleteProgram(q),e.textContent=g.getShaderInfoLog(x)}
- g.linkProgram(q);g.deleteProgram(p);g.useProgram(p=q);e.textContent=''};
-t.oninput=f;
+ g.linkProgram(q);g.deleteProgram(p);g.useProgram(p=q);g.uniform1i(g.getUniformLocation(p,'u0'),1);e.textContent='';n.style.color='#6f6'};
+t.oninput=_=>{n.textContent=t.value.length;localStorage.x=t.value;clearTimeout(D);D=setTimeout(f,150)};
+n.onclick=_=>o.textContent=(X^=1)?'…':'';
+t.onwheel=a=>a.ctrlKey&&(a.preventDefault(),t.style.fontSize=Math.max(8,Math.min(40,parseInt(getComputedStyle(t).fontSize)-Math.sign(a.deltaY)))+'px');
 b.onclick=_=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();
-y.onclick=_=>y.textContent=(P^=1)?'>':'||';
-z.onclick=_=>Z=F=0;
+y.onclick=_=>{y.textContent=(P^=1)?'>':'||';J.hidden=!P;J.max=Math.max(60,Z*2);J.value=Z};
+J.oninput=_=>Z=+J.value;
+z.onclick=_=>J.value=Z=F=0;
+j.onclick=_=>G=1;
+r.onclick=_=>{Y=Y>1?.5:Y*2;r.textContent='×'+Y;onresize()};
+ex.onchange=_=>{ex.value>=0&&(t.focus(),document.execCommand('selectAll'),document.execCommand('insertText',0,ex.d[ex.value][1]));ex.value=-1};
 i.onclick=_=>d.hidden^=1;
-l.onclick=_=>navigator.clipboard.writeText(location.origin+location.pathname+'?v'+location.hash);
-v.onclick=_=>{if(R)return R.stop();Z=F=0;C=[];A=c.captureStream(0);R=new MediaRecorder(A);R.ondataavailable=a=>C.push(a.data);
- R.onstop=_=>{a=document.createElement('a');a.href=URL.createObjectURL(new Blob(C));a.download='xgl.webm';a.click();R=0;v.textContent='rec'};R.start();v.textContent='stop'};
-onkeydown=a=>{a.ctrlKey&&a.key=='Enter'&&(w.hidden^=1)};
-onpointermove=a=>M=[a.x/innerWidth,1-a.y/innerHeight];
-(onresize=_=>g.viewport(0,0,c.width=innerWidth,c.height=innerHeight))();
-L=T=>{P||(Z+=(T-(O||T))/1e3,F++);O=T;u('r',c.width,c.height);u('m',...M);u('t',Z);u('f',F);g.drawArrays(4,0,3);g.copyTexImage2D(3553,0,6408,0,0,c.width,c.height,0);R&&A.getVideoTracks()[0].requestFrame();requestAnimationFrame(L)};
-(async h=>{H+=await fetch('snippets.glsl').then(r=>r.ok?r.text():'',_=>'')+'#line 1\n';
+l.onclick=a=>{navigator.clipboard.writeText(location.origin+location.pathname+(a.shiftKey?'':'?v')+location.hash).then(_=>l.textContent='copié',_=>e.textContent='presse-papiers refusé');setTimeout(_=>l.textContent='lien',1500)};
+v.onclick=_=>{if(R)return R.stop();Z=F=0;C=[];A=c.captureStream(0);N=MediaRecorder.isTypeSupported('video/mp4')?'video/mp4':'video/webm';R=new MediaRecorder(A,{mimeType:N,videoBitsPerSecond:8e6});R.ondataavailable=a=>C.push(a.data);
+ R.onstop=_=>{E(new Blob(C,{type:N}),'xgl.'+N.slice(6));R=0;v.textContent='rec'};R.start();v.textContent='stop'};
+onkeydown=a=>{a.ctrlKey&&a.key=='Enter'&&(w.hidden^=1);a.key=='Tab'&&a.target==t&&(a.preventDefault(),document.execCommand('insertText',0,'  '));a.target==document.body&&!a.ctrlKey&&!a.metaKey&&' rf'.includes(a.key)&&[y,z,b][' rf'.indexOf(a.key)].click()};
+onclick=a=>a.target.tagName=='BUTTON'&&a.target.blur();
+onpointerdown=_=>B=1;onpointerup=_=>B=0;
+ondragover=a=>a.dataTransfer.types.includes('Files')&&a.preventDefault();
+ondrop=a=>a.dataTransfer.files[0]&&(a.preventDefault(),createImageBitmap(a.dataTransfer.files[0],{imageOrientation:'flipY'}).then(k=>{g.activeTexture(33985);g.texImage2D(3553,0,6408,6408,5121,k);g.activeTexture(33984)},_=>e.textContent='image illisible'));
+onpointermove=a=>M=[a.x/innerWidth,1-a.y/innerHeight].map(v=>Math.min(Math.max(v,0),1));
+(onresize=_=>g.viewport(0,0,c.width=innerWidth*Y,c.height=innerHeight*Y))();
+L=T=>{P||(Z+=Math.min(T-(O||T),500)/1e3,F++);X&&(o.textContent=Math.round(1e3/(T-O))+' fps');O=T;u('r',c.width,c.height);u('m',...M);u('t',Z);u('f',F);u('mb',B);g.drawArrays(4,0,3);G&&(G=0,c.toBlob(k=>E(k,'xgl.png')));g.copyTexImage2D(3553,0,6408,0,0,c.width,c.height,0);R&&A.getVideoTracks()[0].requestFrame();requestAnimationFrame(L)};
+(async h=>{Q=await fetch('snippets.glsl').then(r=>r.ok?r.text():'',_=>'');H+=Q+'#line 1\n';
+ ex.d=(await fetch('examples.txt').then(r=>r.ok?r.text():'',_=>'')).split('\n').filter(r=>r).map(r=>r.split('\t'));ex.innerHTML='<option value=-1>exemples'+ex.d.map((r,i)=>'<option value='+i+'>'+r[0]).join('');ex.hidden=!ex.d.length;
  try{t.value=h[0]=='~'?await S(Uint8Array.from(atob(h.slice(1).replace(/-/g,'+').replace(/_/g,'/')),a=>a.charCodeAt()),DecompressionStream).text():decodeURIComponent(h)}catch{}
- t.value||='for(float i,d,e,a;++i<70.;o.rgb+=hsv(a/6.3+(t+d)/9.,.7,1./(7.+e*e*1e4))){vec3 p=vec3((FC.xy-.5*r)/r.y*d,d-4.)*rotate3D(t*.3,vec3(1,2,0));a=atan(p.y,p.x);e=length(max(abs(vec2(length(p.xy)-1.5,p.z)*rotate2D(a+a+t))-vec2(.5,.03),0.));d+=e*.5+.04;}';
- w.hidden=/v/.test(location.search);f();L(0)})(location.hash.slice(1))
+ t.value||=localStorage.x||'for(float i,d,e,a;++i<70.;o.rgb+=hsv(a/6.3+(t+d)/9.,.7,1./(7.+e*e*1e4))){vec3 p=vec3((FC.xy-.5*r)/r.y*d,d-4.)*rotate3D(t*.3,vec3(1,2,0));a=atan(p.y,p.x);e=length(max(abs(vec2(length(p.xy)-1.5,p.z)*rotate2D(a+a+t))-vec2(.5,.03),0.));d+=e*.5+.04;}';
+ w.hidden=/v/.test(location.search);n.textContent=t.value.length;f();Q||(e.textContent+='snippets.glsl introuvable (ouvrir via un serveur) : hsv, snoise… indisponibles');L(0)})(location.hash.slice(1))
 </script>
