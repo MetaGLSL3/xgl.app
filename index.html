@@ -38,7 +38,7 @@ S=(i,k)=>new Response(new Blob([i]).stream().pipeThrough(new k('deflate-raw')));
 u=(n,...v)=>g['uniform'+v.length+'f'](g.getUniformLocation(p,n),...v);
 f=_=>{n.textContent=t.value.length;h=encodeURIComponent(t.value);q=g.createProgram();
  S(t.value,CompressionStream).arrayBuffer().then(a=>{m='~'+btoa(String.fromCharCode(...new Uint8Array(a))).replace(/[+/=]/g,m=>({'+':'-','/':'_'})[m]||'');history.replaceState(0,0,'#'+(m.length<h.length?m:h))});
- for([k,s]of[[35633,V],[35632,H+(/void\s+main/.test(t.value)?t.value:'void main(){'+t.value+'}')]]){x=g.createShader(k);g.shaderSource(x,s);g.compileShader(x);g.attachShader(q,x);
+ for([k,s]of[[35633,V],[35632,H+(/void\s+main/.test(t.value)?t.value:'void main(){'+t.value+'\n}')]]){x=g.createShader(k);g.shaderSource(x,s);g.compileShader(x);g.attachShader(q,x);
   if(!g.getShaderParameter(x,35713))return g.deleteProgram(q),e.textContent=g.getShaderInfoLog(x)}
  g.linkProgram(q);g.deleteProgram(p);g.useProgram(p=q);e.textContent=''};
 t.oninput=f;
@@ -49,7 +49,7 @@ i.onclick=_=>d.hidden^=1;
 l.onclick=_=>navigator.clipboard.writeText(location.origin+location.pathname+'?v'+location.hash);
 v.onclick=_=>{if(R)return R.stop();Z=F=0;C=[];A=c.captureStream(0);R=new MediaRecorder(A);R.ondataavailable=a=>C.push(a.data);
  R.onstop=_=>{a=document.createElement('a');a.href=URL.createObjectURL(new Blob(C));a.download='xgl.webm';a.click();R=0;v.textContent='rec'};R.start();v.textContent='stop'};
-onkeydown=a=>a.ctrlKey&&a.key=='Enter'&&(w.hidden^=1);
+onkeydown=a=>{a.ctrlKey&&a.key=='Enter'&&(w.hidden^=1)};
 onpointermove=a=>M=[a.x/innerWidth,1-a.y/innerHeight];
 (onresize=_=>g.viewport(0,0,c.width=innerWidth,c.height=innerHeight))();
 L=T=>{P||(Z+=(T-(O||T))/1e3,F++);O=T;u('r',c.width,c.height);u('m',...M);u('t',Z);u('f',F);g.drawArrays(4,0,3);g.copyTexImage2D(3553,0,6408,0,0,c.width,c.height,0);R&&A.getVideoTracks()[0].requestFrame();requestAnimationFrame(L)};
