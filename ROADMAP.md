@@ -51,11 +51,22 @@ Licence MIT — © 2026 Patrick JAILLET
 - [x] Uniform `t` contrôlable (pause / reprise / retour à 0)
 - [x] Mode lecture seule (éditeur caché par défaut dans un lien partagé)
 
+## Phase 5 — Compatibilité twigl geekest 300 es
+- [x] Prélude `#version 300 es` (`r`, `t`, `m`, `f`, `b`, `s`, `o`, `FC`)
+- [x] `void main` facultatif
+- [x] Backbuffer `b` (image précédente)
+- [x] Compteur d'images `f`
+- [x] Fonctions `snoise2D`, `snoise3D`, `snoise4D`, `fsnoise`, `fsnoiseDigits`, `hsv`, `rotate2D`, `rotate3D`
+- [x] Constantes `PI`, `PI2`
+- [x] Aide intégrée (bouton `?`) et documentation dans le README
+- [ ] Comparer le rendu de 5 shaders connus entre twigl.app et xgl.app
+- [ ] Vérifier `fsnoise`, `fsnoiseDigits`, la plage de `m` et le type de `f` sur twigl.app
+
 ## Hors périmètre (volontairement coupé)
 - [ ] ~~Coloration syntaxique (CodeMirror / Monaco)~~
 - [ ] ~~Sound shader (Web Audio)~~
 - [ ] ~~Export GIF~~
-- [ ] ~~MRT / backbuffer~~
+- [ ] ~~MRT (`o0`, `o1`, `b0`, `b1`)~~
 - [ ] ~~Comptes, galerie, sauvegarde serveur~~
 
 ---
