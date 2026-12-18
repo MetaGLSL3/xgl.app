@@ -24,7 +24,17 @@ void main(){o=vec4(FC.xy/r,sin(t),1);}
 ## Raccourcis
 
 - `Ctrl+Entrée` : cacher ou montrer l'éditeur
-- Le code est stocké dans l'URL (`#...`) : copiez le lien pour le partager.
+- Le code est stocké dans l'URL (`#...`, compressé si c'est plus court) : copiez le lien pour le partager.
+
+## Boutons
+
+| Bouton | Action |
+|--------|--------|
+| `\|\|` / `>` | pause / reprise du temps `t` |
+| `\|<` | remet `t` à 0 |
+| `rec` / `stop` | enregistre la sortie en `xgl.webm` (démarre à `t=0`) |
+| `lien` | copie un lien en lecture seule (`?v` : éditeur caché, `Ctrl+Entrée` pour l'afficher) |
+| `[ ]` | plein écran |
 
 ## Développement local
 
