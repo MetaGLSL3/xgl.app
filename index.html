@@ -55,6 +55,6 @@ onpointermove=a=>M=[a.x/innerWidth,1-a.y/innerHeight];
 L=T=>{P||(Z+=(T-(O||T))/1e3,F++);O=T;u('r',c.width,c.height);u('m',...M);u('t',Z);u('f',F);g.drawArrays(4,0,3);g.copyTexImage2D(3553,0,6408,0,0,c.width,c.height,0);R&&A.getVideoTracks()[0].requestFrame();requestAnimationFrame(L)};
 (async h=>{H+=await fetch('snippets.glsl').then(r=>r.ok?r.text():'',_=>'')+'#line 1\n';
  try{t.value=h[0]=='~'?await S(Uint8Array.from(atob(h.slice(1).replace(/-/g,'+').replace(/_/g,'/')),a=>a.charCodeAt()),DecompressionStream).text():decodeURIComponent(h)}catch{}
- t.value||='void main(){\n  vec2 p=(FC.xy*2.-r)/r.y;\n  o=vec4(.5+.5*cos(t+p.xyx*3.+vec3(0,2,4)),1);\n}';
+ t.value||='for(float i,d,e,a;++i<70.;o.rgb+=hsv(a/6.3+(t+d)/9.,.7,1./(7.+e*e*1e4))){vec3 p=vec3((FC.xy-.5*r)/r.y*d,d-4.)*rotate3D(t*.3,vec3(1,2,0));a=atan(p.y,p.x);e=length(max(abs(vec2(length(p.xy)-1.5,p.z)*rotate2D(a+a+t))-vec2(.5,.03),0.));d+=e*.5+.04;}';
  w.hidden=/v/.test(location.search);f();L(0)})(location.hash.slice(1))
 </script>
