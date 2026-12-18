@@ -11,32 +11,32 @@ Licence MIT — © 2026 Patrick JAILLET
 ---
 
 ## Phase 0 — Mise en place
-- [ ] Créer le dépôt GitHub `MetaGLSL3/xgl.app` (https://github.com/MetaGLSL3/xgl.app)
+- [x] Créer le dépôt GitHub `MetaGLSL3/xgl.app` (https://github.com/MetaGLSL3/xgl.app)
 - [x] Ajouter `index.html` vide à la racine
 - [x] Ajouter un `README.md` (1 phrase + lien du site)
 - [x] Ajouter `LICENSE` (MIT, © 2026 Patrick JAILLET)
 - [x] Lancer un serveur local pour tester (`python -m http.server`)
 
 ## Phase 1 — Noyau (~40 lignes)
-- [ ] Canvas WebGL2 plein écran
-- [ ] Triangle plein écran via `gl_VertexID` (sans buffer)
-- [ ] Préambule GLSL injecté (`r`, `t`, `m`, `o`, `FC`)
-- [ ] `<textarea>` en superposition semi-transparente
-- [ ] Recompilation en direct à chaque saisie
-- [ ] Affichage des erreurs de compilation dans un `<pre>`
-- [ ] Conserver l'ancien programme actif si la compilation échoue
-- [ ] Boucle `requestAnimationFrame` (uniforms `r`, `t`, `m`)
-- [ ] Suivi de la souris (`m` entre 0 et 1)
-- [ ] Redimensionnement automatique du canvas
+- [x] Canvas WebGL2 plein écran
+- [x] Triangle plein écran via `gl_VertexID` (sans buffer)
+- [x] Préambule GLSL injecté (`r`, `t`, `m`, `o`, `FC`)
+- [x] `<textarea>` en superposition semi-transparente
+- [x] Recompilation en direct à chaque saisie
+- [x] Affichage des erreurs de compilation dans un `<pre>`
+- [x] Conserver l'ancien programme actif si la compilation échoue
+- [x] Boucle `requestAnimationFrame` (uniforms `r`, `t`, `m`)
+- [x] Suivi de la souris (`m` entre 0 et 1)
+- [x] Redimensionnement automatique du canvas
 
 ## Phase 2 — Fonctions twigl essentielles (~30 lignes)
-- [ ] Partage par URL (`location.hash`)
-- [ ] Chargement du code depuis le hash au démarrage
-- [ ] Gestion correcte de l'Unicode (`TextEncoder` au lieu de `btoa` brut)
-- [ ] Compteur de caractères
-- [ ] `Ctrl+Entrée` : cacher / montrer l'éditeur
-- [ ] Bouton plein écran (`requestFullscreen`)
-- [ ] Shader par défaut au premier chargement
+- [x] Partage par URL (`location.hash`)
+- [x] Chargement du code depuis le hash au démarrage
+- [x] Gestion correcte de l'Unicode (`encodeURIComponent` au lieu de `btoa` brut)
+- [x] Compteur de caractères
+- [x] `Ctrl+Entrée` : cacher / montrer l'éditeur
+- [x] Bouton plein écran (`requestFullscreen`)
+- [x] Shader par défaut au premier chargement
 
 ## Phase 3 — Déploiement
 - [ ] Pousser sur la branche `main`

@@ -1,3 +1,33 @@
 <!doctype html><meta charset=utf8><title>xgl.app</title>
-<style>body{margin:0;background:#000;color:#fff;font:16px monospace}</style>
-<body>xgl.app
+<style>
+body{margin:0;background:#000}
+canvas{position:fixed;width:100%;height:100%}
+[hidden]{display:none!important}
+#w{position:fixed;width:50%;height:50%;display:flex;flex-direction:column;background:#0008}
+textarea,pre,#n,button{margin:0;border:0;color:#fff;font:14px monospace}
+textarea{flex:1;background:none;outline:0;resize:none}
+button{background:none;cursor:pointer}
+pre{position:fixed;bottom:0;color:#f66;white-space:pre-wrap}
+</style>
+<canvas id=c></canvas>
+<div id=w><textarea id=t spellcheck=false></textarea><div><span id=n></span> <button id=b>[ ]</button></div></div>
+<pre id=e></pre>
+<script>
+g=c.getContext('webgl2');p=null;M=[0,0];
+H='#version 300 es\nprecision highp float;uniform vec2 r,m;uniform float t;out vec4 o;\n#define FC gl_FragCoord\n#line 1\n';
+V='#version 300 es\nvoid main(){gl_Position=vec4(gl_VertexID%2*4-1,gl_VertexID/2*4-1,0,1);}';
+try{t.value=decodeURIComponent(location.hash.slice(1))}catch{}
+t.value||='void main(){\n  vec2 p=(FC.xy*2.-r)/r.y;\n  o=vec4(.5+.5*cos(t+p.xyx*3.+vec3(0,2,4)),1);\n}';
+u=(n,...v)=>g['uniform'+v.length+'f'](g.getUniformLocation(p,n),...v);
+f=_=>{n.textContent=t.value.length;history.replaceState(0,0,'#'+encodeURIComponent(t.value));q=g.createProgram();
+ for([k,s]of[[35633,V],[35632,H+t.value]]){x=g.createShader(k);g.shaderSource(x,s);g.compileShader(x);g.attachShader(q,x);
+  if(!g.getShaderParameter(x,35713))return g.deleteProgram(q),e.textContent=g.getShaderInfoLog(x)}
+ g.linkProgram(q);g.deleteProgram(p);g.useProgram(p=q);e.textContent=''};
+t.oninput=f;
+b.onclick=_=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();
+onkeydown=a=>a.ctrlKey&&a.key=='Enter'&&(w.hidden^=1);
+onpointermove=a=>M=[a.x/innerWidth,1-a.y/innerHeight];
+(onresize=_=>g.viewport(0,0,c.width=innerWidth,c.height=innerHeight))();
+f();
+(L=T=>{u('r',c.width,c.height);u('m',...M);u('t',T/1e3);g.drawArrays(4,0,3);requestAnimationFrame(L)})(0)
+</script>
